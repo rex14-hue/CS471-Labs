@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Filtered Book Counts{% endblock title %}
+
+{% block content %}
+  <h1>Filtered Book Counts by Publisher</h1>
+  <p>Price greater than 50, quantity from 1 to 4.</p>
+
+  {% for publisher in publishers %}
+    <p>
+      <strong>{{ publisher.name }}</strong><br>
+      Matching books: {{ publisher.matching_count }}
+    </p>
+    <hr>
+  {% empty %}
+    <p>No publishers found.</p>
+  {% endfor %}
+{% endblock content %}

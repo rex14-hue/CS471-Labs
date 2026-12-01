@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Highly Rated Books{% endblock title %}
+
+{% block content %}
+  <h1>Highly Rated Books by Publisher</h1>
+  <p>High rating: 4 or 5 out of 5.</p>
+
+  {% for publisher in publishers %}
+    <h2>{{ publisher.name }}</h2>
+    <p>Highly rated books: {{ publisher.highly_rated_count }}</p>
+
+    <ul>
+      {% for book in publisher.highly_rated_books %}
+        <li>
+          {{ book.title }} —
+          Rating: {{ book.rating }},
+          Quantity: {{ book.quantity }}
+        </li>
+      {% empty %}
+        <li>No highly rated books.</li>
+      {% endfor %}
+    </ul>
+    <hr>
+  {% empty %}
+    <p>No publishers found.</p>
+  {% endfor %}
+{% endblock content %}
