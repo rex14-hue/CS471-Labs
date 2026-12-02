@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Manage Books{% endblock title %}
+
+{% block content %}
+  <h1>Manage Books — Part 1</h1>
+
+  <p><a href="/books/lab9_part1/addbook">Add a new book</a></p>
+
+  {% for book in books %}
+    <div>
+      <h2>{{ book.title }}</h2>
+      <p>
+        ID: {{ book.id }}<br>
+        Author: {{ book.author }}<br>
+        Price: {{ book.price|floatformat:2 }}<br>
+        Edition: {{ book.edition }}
+      </p>
+
+      <a href="/books/lab9_part1/editbook/{{ book.id }}">Edit</a>
+      |
+      <a href="/books/lab9_part1/deletebook/{{ book.id }}">Delete</a>
+    </div>
+    <hr>
+  {% empty %}
+    <p>No books found.</p>
+  {% endfor %}
+{% endblock content %}
