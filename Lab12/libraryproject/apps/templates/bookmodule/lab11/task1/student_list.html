@@ -1,0 +1,27 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Students — Task 1{% endblock title %}
+
+{% block content %}
+  <h1>Students — One Address Each</h1>
+
+  <p>
+    <a href="{% url 'books.lab11.task1.add' %}">Add Student</a>
+  </p>
+
+  {% for student in students %}
+    <h2>{{ student.name }}</h2>
+    <p>
+      ID: {{ student.id }}<br>
+      Age: {{ student.age }}<br>
+      City: {{ student.address.city }}
+    </p>
+
+    <a href="{% url 'books.lab11.task1.edit' student.id %}">Edit</a>
+    |
+    <a href="{% url 'books.lab11.task1.delete' student.id %}">Delete</a>
+    <hr>
+  {% empty %}
+    <p>No students found.</p>
+  {% endfor %}
+{% endblock content %}

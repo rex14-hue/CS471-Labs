@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Upload Photo{% endblock title %}
+
+{% block content %}
+  <h1>Upload Photo</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Upload</button>
+    <a href="{% url 'books.lab11.task3.list' %}">Cancel</a>
+  </form>
+{% endblock content %}

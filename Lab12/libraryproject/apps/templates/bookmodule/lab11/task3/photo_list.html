@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Photo Gallery{% endblock title %}
+
+{% block content %}
+  <h1>Photo Gallery</h1>
+
+  <p>
+    <a href="{% url 'books.lab11.task3.add' %}">Upload Photo</a>
+  </p>
+
+  {% for photo in photos %}
+    <h2>{{ photo.title }}</h2>
+    <img src="{{ photo.image.url }}"
+         alt="{{ photo.title }}"
+         style="max-width: 400px; height: auto;">
+    <hr>
+  {% empty %}
+    <p>No photos uploaded yet.</p>
+  {% endfor %}
+{% endblock content %}

@@ -1,0 +1,35 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Students — Multiple Addresses{% endblock title %}
+
+{% block content %}
+  <h1>Students — Multiple Addresses</h1>
+
+  <p>
+    <a href="{% url 'books.lab11.task2.add' %}">Add Student</a>
+  </p>
+
+  {% for student in students %}
+    <h2>{{ student.name }}</h2>
+    <p>
+      ID: {{ student.id }}<br>
+      Age: {{ student.age }}
+    </p>
+
+    <p>Addresses:</p>
+    <ul>
+      {% for address in student.addresses.all %}
+        <li>{{ address.city }}</li>
+      {% empty %}
+        <li>No addresses.</li>
+      {% endfor %}
+    </ul>
+
+    <a href="{% url 'books.lab11.task2.edit' student.id %}">Edit</a>
+    |
+    <a href="{% url 'books.lab11.task2.delete' student.id %}">Delete</a>
+    <hr>
+  {% empty %}
+    <p>No students found.</p>
+  {% endfor %}
+{% endblock content %}
